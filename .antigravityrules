@@ -1,0 +1,32 @@
+# ORCA AI — Workspace Isolation & Engineering Rules
+# Event: CodeSpark India 2027 (KBN College Hackathon, Jan 7–8, 2027)
+# Problem Statement: SIH26176 — ORCA (Ocean Reasoning with Collaborative Agents)
+# Team: Hyperparameter Hunters
+
+## 1. Strict Project Isolation
+- **Local Git Repo**: `D:\WORKSPACE\PROJECTS\ORCA AI`
+- **Google Drive Folder**: `Hackathons/2026-12_CodeSpark_India_2027_ORCA_AI/`
+  - `01_Emails_And_Updates/`
+  - `02_Requirements_And_PS/`
+  - `03_Architecture_And_Specs/`
+  - `04_Presentations_And_PPT/`
+  - `05_Demo_And_Videos/`
+  - `06_Submission_Package/`
+- **Notion Master Hub**: ORCA AI — Master Hub
+- **NotebookLM Notebook**: `ORCA AI — CodeSpark India 2027`
+
+## 2. Source Code vs. Non-Code Artifacts
+- Source code stays strictly in Git. Never upload `node_modules/`, `.venv/`, `dist/`, `.env`, or caches to Drive.
+- Non-code artifacts (proposal PDFs, emails, architecture specs, PPT decks, demo videos) live in Google Drive under the 6 folders above.
+
+## 3. Architecture & Domain Boundaries
+- Backend-first, API-contract-driven development: lock `contracts/openapi.json` before building frontend pages.
+- Strict separation between stateless AI calls (`backend/app/services/ai/`) and stateful multi-agent orchestration (`backend/app/services/agents/`).
+- Geospatial calculations (nautical miles, bearing, IMBL/EEZ/MPA buffers) MUST be 100% deterministic (Haversine/Shapely) — never delegated to an LLM.
+- Zero secrets committed to VCS; always maintain `.env.example`.
+
+## 4. Production Standards
+- Input validation via Pydantic v2 schemas for all 6 agents.
+- Structured error handling and health gates: `GET /health` and `GET /ready`.
+- Automated verification: `pytest` (backend), `tsc -b && npm run build` (frontend).
+- Containerized via multi-stage `Dockerfile` + `docker-compose.yml`.
