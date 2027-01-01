@@ -1,0 +1,994 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ORCA AI API",
+    "description": "Contract-first multi-agent marine decision support system (SIH26176).",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Health Check",
+        "operationId": "health_check_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ready": {
+      "get": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Readiness Check",
+        "operationId": "readiness_check_ready_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadyResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/vessels": {
+      "get": {
+        "tags": [
+          "vessels"
+        ],
+        "summary": "List Vessels",
+        "operationId": "list_vessels_api_v1_vessels_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/VesselProfileRead"
+                  },
+                  "type": "array",
+                  "title": "Response List Vessels Api V1 Vessels Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/vessels/{code}": {
+      "get": {
+        "tags": [
+          "vessels"
+        ],
+        "summary": "Get Vessel",
+        "operationId": "get_vessel_api_v1_vessels__code__get",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Code"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VesselProfileRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/zones": {
+      "get": {
+        "tags": [
+          "geospatial"
+        ],
+        "summary": "List Restricted Zones",
+        "operationId": "list_restricted_zones_api_v1_zones_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RestrictedZoneRead"
+                  },
+                  "type": "array",
+                  "title": "Response List Restricted Zones Api V1 Zones Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pfz": {
+      "get": {
+        "tags": [
+          "ocean"
+        ],
+        "summary": "List Pfz Snapshots",
+        "operationId": "list_pfz_snapshots_api_v1_pfz_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PFZSnapshotRead"
+                  },
+                  "type": "array",
+                  "title": "Response List Pfz Snapshots Api V1 Pfz Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/query": {
+      "post": {
+        "tags": [
+          "queries"
+        ],
+        "summary": "Create Query",
+        "description": "Execute the 6-agent ORCA LangGraph pipeline and persist the verified result.",
+        "operationId": "create_query_api_v1_query_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QueryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/queries": {
+      "get": {
+        "tags": [
+          "queries"
+        ],
+        "summary": "List Queries",
+        "operationId": "list_queries_api_v1_queries_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/QueryLogRead"
+                  },
+                  "title": "Response List Queries Api V1 Queries Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/queries/{query_id}": {
+      "get": {
+        "tags": [
+          "queries"
+        ],
+        "summary": "Get Query",
+        "operationId": "get_query_api_v1_queries__query_id__get",
+        "parameters": [
+          {
+            "name": "query_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Query Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueryLogRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "queries"
+        ],
+        "summary": "Delete Query",
+        "operationId": "delete_query_api_v1_queries__query_id__delete",
+        "parameters": [
+          {
+            "name": "query_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Query Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AgentTraceStep": {
+        "properties": {
+          "agent": {
+            "type": "string",
+            "title": "Agent"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "duration_ms": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Duration Ms",
+            "default": 0.0
+          },
+          "output_summary": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Output Summary"
+          }
+        },
+        "type": "object",
+        "required": [
+          "agent",
+          "status"
+        ],
+        "title": "AgentTraceStep"
+      },
+      "BoundaryCheck": {
+        "properties": {
+          "zone_name": {
+            "type": "string",
+            "title": "Zone Name"
+          },
+          "zone_type": {
+            "type": "string",
+            "title": "Zone Type"
+          },
+          "distance_nm": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Distance Nm"
+          },
+          "buffer_nm": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Buffer Nm"
+          },
+          "is_violation": {
+            "type": "boolean",
+            "title": "Is Violation",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "zone_name",
+          "zone_type",
+          "distance_nm",
+          "buffer_nm"
+        ],
+        "title": "BoundaryCheck"
+      },
+      "Citation": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "timestamp": {
+            "type": "string",
+            "title": "Timestamp"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "source",
+          "timestamp",
+          "detail"
+        ],
+        "title": "Citation"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "service": {
+            "type": "string",
+            "title": "Service"
+          },
+          "environment": {
+            "type": "string",
+            "title": "Environment"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "service",
+          "environment"
+        ],
+        "title": "HealthResponse"
+      },
+      "HourlyRiskPoint": {
+        "properties": {
+          "hour_offset": {
+            "type": "integer",
+            "maximum": 72.0,
+            "minimum": 0.0,
+            "title": "Hour Offset"
+          },
+          "risk_score": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Risk Score"
+          },
+          "risk_level": {
+            "$ref": "#/components/schemas/RiskLevel"
+          }
+        },
+        "type": "object",
+        "required": [
+          "hour_offset",
+          "risk_score",
+          "risk_level"
+        ],
+        "title": "HourlyRiskPoint"
+      },
+      "PFZCandidate": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "lat": {
+            "type": "number",
+            "title": "Lat"
+          },
+          "lon": {
+            "type": "number",
+            "title": "Lon"
+          },
+          "suitability_score": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Suitability Score"
+          },
+          "sst_c": {
+            "type": "number",
+            "title": "Sst C"
+          },
+          "chlorophyll_mg_m3": {
+            "type": "number",
+            "title": "Chlorophyll Mg M3"
+          },
+          "distance_nm": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance Nm"
+          },
+          "bearing_deg": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 360.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bearing Deg"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "lat",
+          "lon",
+          "suitability_score",
+          "sst_c",
+          "chlorophyll_mg_m3"
+        ],
+        "title": "PFZCandidate"
+      },
+      "PFZSnapshotRead": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "region": {
+            "type": "string",
+            "title": "Region"
+          },
+          "lat": {
+            "type": "number",
+            "title": "Lat"
+          },
+          "lon": {
+            "type": "number",
+            "title": "Lon"
+          },
+          "sst_c": {
+            "type": "number",
+            "title": "Sst C"
+          },
+          "sst_gradient": {
+            "type": "number",
+            "title": "Sst Gradient"
+          },
+          "chlorophyll_mg_m3": {
+            "type": "number",
+            "title": "Chlorophyll Mg M3"
+          },
+          "base_suitability_score": {
+            "type": "number",
+            "title": "Base Suitability Score"
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Observed At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "region",
+          "lat",
+          "lon",
+          "sst_c",
+          "sst_gradient",
+          "chlorophyll_mg_m3",
+          "base_suitability_score",
+          "observed_at"
+        ],
+        "title": "PFZSnapshotRead"
+      },
+      "QueryLogRead": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "query_text": {
+            "type": "string",
+            "title": "Query Text"
+          },
+          "vessel_code": {
+            "type": "string",
+            "title": "Vessel Code"
+          },
+          "lat": {
+            "type": "number",
+            "title": "Lat"
+          },
+          "lon": {
+            "type": "number",
+            "title": "Lon"
+          },
+          "language": {
+            "type": "string",
+            "title": "Language"
+          },
+          "verdict": {
+            "type": "string",
+            "title": "Verdict"
+          },
+          "risk_level": {
+            "type": "string",
+            "title": "Risk Level"
+          },
+          "safety_score": {
+            "type": "number",
+            "title": "Safety Score"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "query_text",
+          "vessel_code",
+          "lat",
+          "lon",
+          "language",
+          "verdict",
+          "risk_level",
+          "safety_score",
+          "created_at"
+        ],
+        "title": "QueryLogRead"
+      },
+      "QueryRequest": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 3,
+            "title": "Query"
+          },
+          "lat": {
+            "type": "number",
+            "maximum": 90.0,
+            "minimum": -90.0,
+            "title": "Lat"
+          },
+          "lon": {
+            "type": "number",
+            "maximum": 180.0,
+            "minimum": -180.0,
+            "title": "Lon"
+          },
+          "vessel_code": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 2,
+            "title": "Vessel Code",
+            "default": "motorized_fiber"
+          },
+          "time_window_hours": {
+            "type": "integer",
+            "maximum": 72.0,
+            "minimum": 1.0,
+            "title": "Time Window Hours",
+            "default": 24
+          },
+          "language": {
+            "type": "string",
+            "maxLength": 16,
+            "minLength": 2,
+            "title": "Language",
+            "default": "en"
+          }
+        },
+        "type": "object",
+        "required": [
+          "query",
+          "lat",
+          "lon"
+        ],
+        "title": "QueryRequest"
+      },
+      "QueryResponse": {
+        "properties": {
+          "query_id": {
+            "type": "integer",
+            "title": "Query Id"
+          },
+          "verdict": {
+            "type": "string",
+            "title": "Verdict"
+          },
+          "risk_level": {
+            "$ref": "#/components/schemas/RiskLevel"
+          },
+          "safety_score": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Safety Score"
+          },
+          "vessel_code": {
+            "type": "string",
+            "title": "Vessel Code"
+          },
+          "pfz_candidates": {
+            "items": {
+              "$ref": "#/components/schemas/PFZCandidate"
+            },
+            "type": "array",
+            "title": "Pfz Candidates"
+          },
+          "boundary_checks": {
+            "items": {
+              "$ref": "#/components/schemas/BoundaryCheck"
+            },
+            "type": "array",
+            "title": "Boundary Checks"
+          },
+          "risk_factors": {
+            "items": {
+              "$ref": "#/components/schemas/RiskFactor"
+            },
+            "type": "array",
+            "title": "Risk Factors"
+          },
+          "hourly_forecast": {
+            "items": {
+              "$ref": "#/components/schemas/HourlyRiskPoint"
+            },
+            "type": "array",
+            "title": "Hourly Forecast"
+          },
+          "route_geojson": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Route Geojson"
+          },
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/Citation"
+            },
+            "type": "array",
+            "title": "Citations"
+          },
+          "agent_trace": {
+            "items": {
+              "$ref": "#/components/schemas/AgentTraceStep"
+            },
+            "type": "array",
+            "title": "Agent Trace"
+          }
+        },
+        "type": "object",
+        "required": [
+          "query_id",
+          "verdict",
+          "risk_level",
+          "safety_score",
+          "vessel_code"
+        ],
+        "title": "QueryResponse"
+      },
+      "ReadyResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "database": {
+            "type": "string",
+            "title": "Database"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "database"
+        ],
+        "title": "ReadyResponse"
+      },
+      "RestrictedZoneRead": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "zone_type": {
+            "type": "string",
+            "title": "Zone Type"
+          },
+          "buffer_nm": {
+            "type": "number",
+            "title": "Buffer Nm"
+          },
+          "center_lat": {
+            "type": "number",
+            "title": "Center Lat"
+          },
+          "center_lon": {
+            "type": "number",
+            "title": "Center Lon"
+          },
+          "radius_nm": {
+            "type": "number",
+            "title": "Radius Nm"
+          },
+          "polygon_geojson": {
+            "type": "string",
+            "title": "Polygon Geojson"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "zone_type",
+          "buffer_nm",
+          "center_lat",
+          "center_lon",
+          "radius_nm",
+          "polygon_geojson"
+        ],
+        "title": "RestrictedZoneRead"
+      },
+      "RiskFactor": {
+        "properties": {
+          "factor": {
+            "type": "string",
+            "title": "Factor"
+          },
+          "contribution_pct": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Contribution Pct"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "factor",
+          "contribution_pct",
+          "detail"
+        ],
+        "title": "RiskFactor"
+      },
+      "RiskLevel": {
+        "type": "string",
+        "enum": [
+          "LOW",
+          "MODERATE",
+          "HIGH",
+          "DO_NOT_VENTURE"
+        ],
+        "title": "RiskLevel"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "VesselProfileRead": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "max_safe_wave_m": {
+            "type": "number",
+            "title": "Max Safe Wave M"
+          },
+          "max_caution_wave_m": {
+            "type": "number",
+            "title": "Max Caution Wave M"
+          },
+          "max_safe_wind_kmh": {
+            "type": "number",
+            "title": "Max Safe Wind Kmh"
+          },
+          "max_caution_wind_kmh": {
+            "type": "number",
+            "title": "Max Caution Wind Kmh"
+          },
+          "max_range_nm": {
+            "type": "number",
+            "title": "Max Range Nm"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "code",
+          "name",
+          "max_safe_wave_m",
+          "max_caution_wave_m",
+          "max_safe_wind_kmh",
+          "max_caution_wind_kmh",
+          "max_range_nm",
+          "description"
+        ],
+        "title": "VesselProfileRead"
+      }
+    }
+  }
+}

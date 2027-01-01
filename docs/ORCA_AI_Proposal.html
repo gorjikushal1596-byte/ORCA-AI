@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>ORCA AI — Project Proposal (SIH26176)</title>
+<style>
+  @page { size: A4; margin: 16mm 18mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #0f172a;
+    line-height: 1.48;
+    font-size: 10.5pt;
+    margin: 0;
+  }
+  .header {
+    background: linear-gradient(135deg, #0a192f 0%, #0c4a6e 100%);
+    color: #ffffff;
+    padding: 22px 26px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(56, 189, 248, 0.2);
+    border: 1px solid #38bdf8;
+    color: #e0f2fe;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 8.5pt;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 4px 0 6px; font-size: 22pt; letter-spacing: -0.3px; }
+  .subtitle { margin: 0; font-size: 10.5pt; color: #bae6fd; }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    font-size: 8.5pt;
+  }
+  .meta-label { color: #7dd3fc; text-transform: uppercase; font-weight: 700; font-size: 7.2pt; }
+  .meta-val { color: #f8fafc; font-weight: 600; margin-top: 2px; }
+  h2 {
+    color: #0c4a6e;
+    font-size: 12.5pt;
+    margin: 16px 0 7px;
+    padding-bottom: 4px;
+    border-bottom: 2px solid #e0f2fe;
+  }
+  p { margin: 5px 0 8px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 12px;
+    font-size: 9pt;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 7px 9px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f1f5f9; color: #0f172a; font-weight: 700; }
+  .callout {
+    background: #f0f9ff;
+    border-left: 4px solid #0284c7;
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin: 10px 0;
+    font-size: 9.5pt;
+  }
+  .flow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 8.2pt;
+    font-weight: 600;
+    text-align: center;
+    margin: 8px 0 12px;
+  }
+  .flow-box {
+    background: #0a192f;
+    color: #f8fafc;
+    padding: 6px 8px;
+    border-radius: 6px;
+    flex: 1;
+  }
+  .flow-box.alt { background: #0369a1; }
+  .flow-arrow { color: #0284c7; font-size: 12pt; font-weight: 800; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  ul { margin: 5px 0 8px 18px; padding: 0; }
+  li { margin-bottom: 4px; }
+  .footer {
+    margin-top: 16px;
+    padding-top: 8px;
+    border-top: 1px solid #e2e8f0;
+    font-size: 8pt;
+    color: #64748b;
+    display: flex;
+    justify-content: space-between;
+  }
+  .page-break { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="badge">SIH26176 · PROJECT PROPOSAL · CODESPARK INDIA 2027</div>
+  <h1>ORCA AI</h1>
+  <p class="subtitle">Ocean Reasoning with Collaborative Agents — Intelligent Marine Decision Support System</p>
+  <div class="meta-grid">
+    <div><div class="meta-label">Team</div><div class="meta-val">Hyperparameter Hunters</div></div>
+    <div><div class="meta-label">Event</div><div class="meta-val">CodeSpark India 2027 (KBN College)</div></div>
+    <div><div class="meta-label">Submission Date</div><div class="meta-val">December 2026</div></div>
+    <div><div class="meta-label">Repository</div><div class="meta-val">github.com/gorjikushal1596-byte/ORCA-AI</div></div>
+  </div>
+</div>
+
+<h2>1. Problem Statement & Real-World Motivation</h2>
+<p>Fishermen must make high-stakes daily sailing decisions using information scattered across marine weather forecasts, satellite observations (sea surface temperature and chlorophyll), ocean conditions, and maritime boundary charts (IMBL, EEZ, and Marine Protected Areas). Checking multiple disconnected apps wastes fuel, risks empty catches, exposes crews to sudden weather hazards, and risks accidental border crossings.</p>
+<div class="callout">
+  <strong>Core Question ORCA AI Solves:</strong> <em>“Is it safe to go fishing tomorrow morning? Where is the nearest potential fishing zone?”</em> — answered in seconds with verified weather, ocean, geospatial, and vessel-specific safety reasoning.
+</div>
+
+<h2>2. Proposed Solution: 6-Agent Contract-First Architecture</h2>
+<p>Rather than building a single-prompt LLM chatbot, <strong>ORCA AI</strong> orchestrates six strictly typed, single-responsibility agents using <strong>LangGraph</strong> and <strong>Pydantic v2</strong> JSON contracts. Passing structured schemas prevents hallucination cascades and enables independent unit testing of every agent.</p>
+
+<div class="flow">
+  <div class="flow-box">1. Planner<br/><span style="font-weight:400;font-size:7pt;">Intent + Vessel</span></div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-box alt">2. Weather · 3. Ocean · 4. Geospatial<br/><span style="font-weight:400;font-size:7pt;">Parallel Retrieval & Deterministic Math</span></div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-box">5. Risk Engine<br/><span style="font-weight:400;font-size:7pt;">Hybrid ML + Rules</span></div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-box alt">6. Advisor<br/><span style="font-weight:400;font-size:7pt;">Cited Verdict + Trace</span></div>
+</div>
+
+<table>
+  <thead>
+    <tr><th style="width:23%;">Agent</th><th style="width:22%;">Execution Type</th><th>Responsibility & Strict Output</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Planner Agent</strong></td><td>LLM (Structured JSON)</td><td>Parses multilingual user query into <code>location</code>, <code>time_window</code>, <code>vessel_type</code>, and <code>language</code>.</td></tr>
+    <tr><td><strong>Weather Agent</strong></td><td>Live API Tool</td><td>Queries Open-Meteo Marine & Weather APIs for wave height, wind speed, swell period, and alerts.</td></tr>
+    <tr><td><strong>Ocean Intelligence Agent</strong></td><td>Scoring Pipeline</td><td>Evaluates SST gradients, chlorophyll-a, and proximity to rank Potential Fishing Zones (PFZ) from 0–100.</td></tr>
+    <tr><td><strong>Geospatial Agent</strong></td><td><strong>100% Deterministic</strong></td><td>Uses Haversine / Shapely (never an LLM) to compute nautical miles, bearing, and IMBL/EEZ/MPA buffer distances.</td></tr>
+    <tr><td><strong>Risk Assessment Agent</strong></td><td>Hybrid ML + Rules</td><td>Outputs <code>LOW / MODERATE / HIGH / DO_NOT_VENTURE</code> adjusted by vessel size, with triggering-factor breakdown.</td></tr>
+    <tr><td><strong>Recommendation Agent</strong></td><td>LLM (Cited Synthesis)</td><td>Synthesizes verified JSON outputs into a clear, actionable verdict in the user’s language with citations and timestamps.</td></tr>
+  </tbody>
+</table>
+
+<div class="page-break"></div>
+
+<h2>3. Where ML & Agentic AI Add Concrete Value</h2>
+<div class="two-col">
+  <div>
+    <h3 style="margin:4px 0;color:#0369a1;font-size:10.5pt;">Machine Learning & Deterministic Layer</h3>
+    <ul>
+      <li><strong>Time-Series Safety Window:</strong> Hour-by-hour 24–72h risk curve rather than a static Safe/Unsafe label.</li>
+      <li><strong>PFZ Suitability Model:</strong> Weighted score combining SST gradient, chlorophyll-a concentration, and distance.</li>
+      <li><strong>Calibrated Risk Classification:</strong> Tabular classifier + rule thresholds showing feature importance (e.g., wind gusts contributing 62% to a High Risk flag).</li>
+      <li><strong>Deterministic Geospatial Safety:</strong> Exact nautical miles, bearing, and polygon buffer checks via Haversine/Shapely.</li>
+    </ul>
+  </div>
+  <div>
+    <h3 style="margin:4px 0;color:#0369a1;font-size:10.5pt;">Agentic AI & UX Layer</h3>
+    <ul>
+      <li><strong>Parallel Multi-Agent Orchestration:</strong> Weather, Ocean, and Geospatial agents execute concurrently after Planner.</li>
+      <li><strong>Vessel-Size Selector:</strong> A 1.8m wave shifts visibly from <em>Go</em> (mechanized trawler) to <em>Do Not Venture</em> (small country boat).</li>
+      <li><strong>Live Agent Reasoning Trace:</strong> Collapsible UI panel proving each agent fetched and verified its own JSON contract.</li>
+      <li><strong>Multilingual Accessibility:</strong> Natural-language answers tailored to fishermen’s preferred language.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>4. Technology Stack</h2>
+<table>
+  <thead>
+    <tr><th style="width:24%;">Layer</th><th>Technologies & Services</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Backend & Contracts</strong></td><td>Python, FastAPI, Pydantic v2, OpenAPI 3.1 contract (<code>contracts/openapi.json</code>)</td></tr>
+    <tr><td><strong>Agent Orchestration</strong></td><td>LangGraph (6-node parallel state graph), OpenRouter / Gemini API (stateless LLM calls)</td></tr>
+    <tr><td><strong>Geospatial & ML</strong></td><td>Haversine, Shapely, scikit-learn / XGBoost (hybrid risk scorer), NumPy / Pandas</td></tr>
+    <tr><td><strong>External Marine Data</strong></td><td>Open-Meteo Marine API & Weather API (live wave, swell, wind forecasts)</td></tr>
+    <tr><td><strong>Database</strong></td><td>SQLite (MVP) — schema-ready for PostgreSQL + PostGIS migration</td></tr>
+    <tr><td><strong>Frontend & Maps</strong></td><td>React 19, TypeScript, Vite, Tailwind CSS, Leaflet interactive map</td></tr>
+    <tr><td><strong>DevOps & Deployment</strong></td><td>Docker (multi-stage), GitHub, Vercel (frontend), Render (backend)</td></tr>
+  </tbody>
+</table>
+
+<h2>5. Execution Plan (Backend-First, Contract-Locked)</h2>
+<table>
+  <thead>
+    <tr><th style="width:18%;">Phase</th><th style="width:28%;">Milestone</th><th>Deliverable</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Phase 1–3</strong></td><td>Proposal & Blueprint</td><td>Repository structure, Notion hub, Drive/Calendar sync, Blueprint, Proposal PDF <em>(Complete)</em></td></tr>
+    <tr><td><strong>Phase 4.1–4.2</strong></td><td>Backend Foundation</td><td>FastAPI app, SQLite/ORM models, Pydantic v2 schemas, <code>/health</code> & <code>/ready</code>, <code>pytest</code> suite</td></tr>
+    <tr><td><strong>Phase 4.3</strong></td><td>AI/ML & Agents</td><td>Standalone marine/geo/risk tools + LangGraph 6-agent orchestration & edge-case tests</td></tr>
+    <tr><td><strong>Phase 4.4</strong></td><td>API Contract Lock</td><td>Freeze <code>contracts/openapi.json</code> as single source of truth before UI build</td></tr>
+    <tr><td><strong>Phase 4.5</strong></td><td>Frontend Build</td><td>Interactive map, verdict card, vessel-size selector, 24–72h curve & Agent Reasoning Trace</td></tr>
+    <tr><td><strong>Phase 5–7</strong></td><td>Deploy & Demo</td><td>Vercel + Render deployment, full-sync docs, and &lt; 3:00 live Chrome demo walkthrough</td></tr>
+  </tbody>
+</table>
+
+<h2>6. Expected Impact & Scalability</h2>
+<p>ORCA AI reduces decision fatigue and improves maritime safety by unifying fragmented ocean intelligence into one auditable conversation. Because every external feed sits behind typed Pydantic contracts, the platform scales seamlessly from coastal Andhra Pradesh / Bay of Bengal pilot coordinates to nationwide Indian coastal zones, additional regional languages, and live INCOIS/satellite feeds.</p>
+
+<div class="footer">
+  <span><strong>ORCA AI</strong> — SIH26176 Project Proposal</span>
+  <span>Team Hyperparameter Hunters · CodeSpark India 2027 (KBN College)</span>
+</div>
+
+</body>
+</html>

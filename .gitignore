@@ -22,3 +22,6 @@ dist/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Large source video (WebP frames committed; raw MP4 stored in Google Drive)
+frontend/public/backgroundvideo.mp4
